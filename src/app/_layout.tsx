@@ -43,15 +43,36 @@ function WebTabsLayout() {
       <WebTabs.Screen
         name="index"
         options={{
-          title: "Home",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="home" />,
+          title: "Sky Tonight",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="nightlight-round" />,
         }}
       />
       <WebTabs.Screen
-        name="info"
+        name="planets"
         options={{
-          title: "Info",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
+          title: "Planets",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="public" />,
+        }}
+      />
+      <WebTabs.Screen
+        name="moon"
+        options={{
+          title: "Moon",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="brightness-2" />,
+        }}
+      />
+      <WebTabs.Screen
+        name="observations"
+        options={{
+          title: "Log",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="book" />,
+        }}
+      />
+      <WebTabs.Screen
+        name="constellations"
+        options={{
+          title: "Stars",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="stars" />,
         }}
       />
     </WebTabs>
@@ -62,23 +83,56 @@ function NativeTabsLayout() {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Sky Tonight</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: { default: "house", selected: "house.fill" } },
+            ios: { sf: { default: "moon.stars", selected: "moon.stars.fill" } },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="home" />,
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="nightlight-round" />,
             },
           })}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="info">
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="planets">
+        <NativeTabs.Trigger.Label>Planets</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: "cursorarrow.rays" },
+            ios: { sf: "globe" },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="info" />,
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="public" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="moon">
+        <NativeTabs.Trigger.Label>Moon</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: "moon" },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="brightness-2" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="observations">
+        <NativeTabs.Trigger.Label>Log</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: "book" },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="book" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="constellations">
+        <NativeTabs.Trigger.Label>Stars</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: "sparkles" },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="stars" />,
             },
           })}
         />
